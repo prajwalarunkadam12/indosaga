@@ -1,0 +1,97 @@
+Implement a full payment integration in my e-commerce project based on the attached reference images, using Razorpay for real-time transactions.
+
+Requirements:
+
+1. Payment Flow & Pages (Match Reference Images)
+
+Customer Details Page:
+
+Show order summary with product name, price, and quantity.
+
+Input fields for full name, phone number, email, and delivery address.
+
+“Proceed to Payment” button styled exactly like the reference.
+
+Payment Method Selection Page:
+
+Match the reference layout and colors.
+
+Payment options:
+
+UPI Apps (PhonePe, Google Pay, Paytm, BHIM, etc.)
+
+UPI QR Code Scan
+
+Credit/Debit Cards
+
+Net Banking
+
+Wallets
+
+Cash on Delivery
+
+Each option should have its icon, title, and label (Secure / Instant / Fast / Convenient).
+
+Razorpay Checkout Popup:
+
+Integrate Razorpay's official checkout modal exactly like the screenshot.
+
+QR Code Payment Page:
+
+Show QR code for scan-and-pay with supported UPI app logos.
+
+Include offers section if available in Razorpay’s API.
+
+Order Success Page:
+
+Show order confirmation with ID, date, customer details, delivery address, items list, total amount, and payment method.
+
+Include a download receipt button and a “Continue Shopping” button.
+
+2. Razorpay Real-Time Integration
+
+Install and configure the official Razorpay SDK.
+
+Use secure environment variables for RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET.
+
+Backend APIs:
+
+POST /create-order → Creates a Razorpay order with amount and currency.
+
+POST /verify-payment → Verifies Razorpay payment signature for security.
+
+Enable payment via:
+
+UPI (VPA entry + QR)
+
+Credit/Debit Cards
+
+Net Banking
+
+Wallets
+
+3. Checkout Routing Logic
+
+Flow: Products → Cart → Shipping/Customer Details → Payment Options → Razorpay/QR/COD → Success
+
+If UPI/Card selected → Redirect to Razorpay checkout modal.
+
+If QR selected → Show QR page then verify payment.
+
+If COD selected → Show COD confirmation page.
+
+4. Database & Order Tracking
+
+Update schema to store:
+
+Payment method, status, Razorpay order ID, payment ID, signature.
+
+Order items, customer details, and tracking status.
+
+Store successful transactions in the database after verification.
+
+5. Styling & UI
+
+Match fonts, colors, button styles, and spacing exactly from the attached reference images.
+
+Fully responsive for desktop and mobile.
